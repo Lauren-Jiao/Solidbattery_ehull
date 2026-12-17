@@ -1,0 +1,36 @@
+[host]
+source = "local"
+path = "structures/LiCoO2.cif"
+
+[site_groups.A]
+selector = { element = "Li" }
+host_valence = 1
+
+[site_groups.B]
+selector = { element = "Co" }
+host_valence = 3
+
+[[pair_scan]]
+name = "LiCoO2_full"
+site_a = "A"
+site_b = "B"
+elements_a = ["Li", "Ca", "Sr", "Ba", "Mg"]
+elements_b = [
+  "Be", "Mg", "Ca", "Sr", "Ba",
+  "La", "Ce", "Pr", "Nd", "Pm", "Sm", "Eu", "Gd",
+  "Tb", "Dy", "Ho", "Er", "Tm", "Yb", "Lu"
+]
+count_pairs = [["all", "all"]]
+
+[generation]
+supercell = [1, 1, 1]
+include_parent = true
+charge_policy = "warn"
+max_configs_per_condition = 8
+seed = 42
+
+[energy]
+backend = "mace"
+checkpoint = "medium-mpa-0"
+device = "auto"
+mode = "single_point"

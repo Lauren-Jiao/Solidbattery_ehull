@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "Solidbattery_ehull"
+version = "0.1.0.dev2"
+description = "Screen site substitutions in battery crystals with MACE-MPA-0 and energy-above-hull maps"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["ase>=3.23", "numpy>=1.24", "scipy>=1.11", "matplotlib>=3.7"]
+keywords = ["materials science", "solid-state batteries", "crystal structures", "phase stability"]
+
+[project.urls]
+Repository = "https://github.com/Lauren-Jiao/Solidbattery_ehull"
+Issues = "https://github.com/Lauren-Jiao/Solidbattery_ehull/issues"
+
+[project.optional-dependencies]
+mace = ["torch>=2.5,<3", "mace-torch==0.3.17"]
+snapshot = ["h5py>=3.9"]
+full = ["torch>=2.5,<3", "mace-torch==0.3.17", "h5py>=3.9"]
+test = ["pytest>=8", "h5py>=3.9"]
+
+[project.scripts]
+Solidbattery_ehull = "Solidbattery_ehull.cli:main"
+solidbattery-ehull = "Solidbattery_ehull.cli:main"
+
+[tool.setuptools]
+packages = ["Solidbattery_ehull", "Solidbattery_ehull.examples"]
+package-dir = {"" = "src", "Solidbattery_ehull.examples" = "examples"}
+include-package-data = false
+
+[tool.setuptools.package-data]
+"Solidbattery_ehull.examples" = [
+    "licoo2.toml", "structures/LiCoO2.cif", "licoo2_sample.csv",
+    "ab_plot.toml", "ab_reference.csv"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

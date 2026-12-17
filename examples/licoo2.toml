@@ -1,0 +1,54 @@
+# LiCoO2 substitution screen. All paths below are relative to this file.
+[host]
+source = "local"
+path = "structures/LiCoO2.cif"
+
+[site_groups.A]
+selector = { element = "Li" }
+
+[site_groups.B]
+selector = { element = "Co" }
+
+[[pair_scan]]
+name = "LiCoO2_full"
+site_a = "A"
+site_b = "B"
+elements_a = ["Li", "Ca", "Sr", "Ba", "Mg"]
+elements_b = [
+  "Be", "Mg", "Ca", "Sr", "Ba",
+  "La", "Ce", "Pr", "Nd", "Pm", "Sm", "Eu", "Gd",
+  "Tb", "Dy", "Ho", "Er", "Tm", "Yb", "Lu"
+]
+# Each pair selects [A count, B count] from the original cell independently.
+# If an element stays the same, the actual number replaced is zero.
+count_pairs = [["all", "all"]]
+# To try partial substitutions, replace the line above with one of these.
+# count_pairs = [[1, 2]]
+# count_pairs = [[1, 1], [1, 2], [2, 2]]
+
+[generation]
+supercell = [1, 1, 1]
+include_parent = true
+
+[energy]
+backend = "mace"
+checkpoint = "medium-mpa-0"
+device = "auto"
+mode = "relax"
+relax_cell = true
+fmax_eV_per_A = 0.05
+smax_GPa = 0.2
+max_steps = 300
+extra_bfgs_steps = 1000
+
+[cache]
+database = "../data/phase_energies.sqlite3"
+
+[reference]
+source = "mp_snapshot"
+file = "../data/mp/mp-2026-09-28.hdf5"
+
+[execution]
+model_path = "../.cache/mace/mace-mpa-0-medium.model"
+gpus = 1
+workers_per_gpu = 1

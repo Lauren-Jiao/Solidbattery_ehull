@@ -1,0 +1,17 @@
+# 仅用于竞争相缓存测试，目录中两个理想岩盐结构不能单独构成完整凸包。
+[reference]
+source = "local"
+directory = "reference_demo"           # 相对本文件，每个 CIF 含一种有序结构
+
+[cache]
+database = "../data/phase_energies.sqlite3"
+
+[energy]
+backend = "mace"
+checkpoint = "medium-mpa-0"
+device = "cuda"
+mode = "relax"
+relax_cell = true
+fmax_eV_per_A = 0.05
+smax_GPa = 0.2
+max_steps = 300

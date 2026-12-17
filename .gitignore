@@ -1,0 +1,25 @@
+.venv/
+.cache/
+runs/
+build/
+dist/
+*.egg-info/
+*.pyc
+__pycache__/
+.pytest_cache/
+.env
+*.model
+*.pt
+data/*.sqlite3*
+data/mp/
+
+# Local experiments, external datasets and private planning material
+*.hdf5
+*.h5
+*.sqlite3*
+*.pth
+*.pem
+*.key
+id_rsa*
+docs/development-prompt.md
+docs/assets/ab-site-heatmap.png

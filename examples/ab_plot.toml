@@ -1,0 +1,16 @@
+[plot]
+kind = "pair_heatmap"
+x = "ion_a"
+y = "ion_b"
+x_order = ["La3+", "Pr3+", "Nd3+", "Sm3+", "Gd3+", "Yb3+"]
+y_order = ["Mo6+", "W6+", "Sn4+", "Zr4+"]
+x_label = "A³⁺"
+y_label = "Bⁿ⁺"
+metric = "E_hull_meV_per_atom"
+cmap = "RdYlGn_r"
+vmin = 0
+vmax = 90
+ticks = [0, 20, 40, 60, 80]
+number_format = ".0f"
+na_label = "N/A"
+na_color = "#A50026"

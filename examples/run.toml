@@ -1,0 +1,73 @@
+# Solidbattery_ehull | LiCoO2 双位点筛选
+# 在服务器项目根目录预览：Solidbattery_ehull run examples/run.toml --dry-run
+# 以 # 开头的是注释。每个参数只保留一行生效。
+
+[host]
+source = "local"
+path = "structures/LiCoO2.cif"  # 相对于本输入文件所在目录
+
+[site_groups.A]
+selector = { element = "Li" }  # A 位选母相的 Li
+host_valence = 1
+
+[site_groups.B]
+selector = { element = "Co" }  # B 位选母相的 Co
+host_valence = 3
+
+[[pair_scan]]
+name = "LiCoO2_full"
+site_a = "A"
+site_b = "B"
+
+# 每一组替换个数都遍历 A、B 候选元素的全部组合。
+# A 选 Li 时原 Li 保留，实际替换率为 0%。本轮已排除镭。
+elements_a = ["Li", "Ca", "Sr", "Ba", "Mg"]
+elements_b = [
+  "Be", "Mg", "Ca", "Sr", "Ba",
+  "La", "Ce", "Pr", "Nd", "Pm", "Sm", "Eu", "Gd",
+  "Tb", "Dy", "Ho", "Er", "Tm", "Yb", "Lu"
+]
+
+# 每对数字的顺序为 [A 位替换几个, B 位替换几个]。0 表示不换，"all" 表示全选。
+# 外层方括号装下所有要做的方案，每个方案都从同一份原始母相开始。
+# 默认只做一组，全选 A、B 共 5 × 20 = 100 个组合，另有 1 个母相对照。
+count_pairs = [["all", "all"]]
+
+# 如需改成按个数替换，先注释掉上面一行，再去掉以下某一行开头的 #。
+# count_pairs = [[1, 2]]                    # 一组，在同一结构中 A 换 1 个、B 换 2 个
+# count_pairs = [[1, 1], [1, 2], [2, 2]]    # 三组独立方案，依次为 1+1、1+2、2+2
+
+# 例如只看 Ca 替 Li、Mg 替 Co，就把上面的两个候选列表分别改为 ["Ca"] 和 ["Mg"]。
+# 原晶胞有 3 个 Li 和 3 个 Co，选 [1, 2] 时分别返回 33.33% 和 66.67%。
+# 只换 A 位可设置 elements_b = ["Co"]，并将 count_pairs 改为 [[1, 0]]。
+
+[generation]
+supercell = [1, 1, 1]  # 改为 [2, 1, 1] 后两组各有 6 个位点，替换 1 个对应 16.67%
+include_parent = true  # 整批只加 1 个母相对照
+# 以下为预留参数。当前部分替换按索引取前 k 个位点，电荷状态记录为未核验。
+charge_policy = "warn"
+max_configs_per_condition = 8
+seed = 42
+
+[energy]
+backend = "mace"
+checkpoint = "medium-mpa-0"
+device = "auto"       # 可选 auto、cpu、cuda
+mode = "relax"
+relax_cell = true
+fmax_eV_per_A = 0.05
+smax_GPa = 0.2
+max_steps = 300
+extra_bfgs_steps = 1000  # 只对 FIRE 未收敛的结构追加，保持相同的力与应力标准
+
+[cache]
+database = "../data/phase_energies.sqlite3"
+
+[reference]
+source = "mp_snapshot"
+file = "../data/mp/mp-2026-09-28.hdf5"
+
+[execution]
+model_path = "../.cache/mace/mace-mpa-0-medium.model"
+gpus = 4               # 使用当前环境可见的前四张卡
+workers_per_gpu = 3    # 大结构较多时可调低并发数来减少显存占用

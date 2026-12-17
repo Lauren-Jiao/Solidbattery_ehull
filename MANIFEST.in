@@ -1,0 +1,9 @@
+include LICENSE README.md environment.yml
+include docs/licoo2-heatmap.png
+include examples/licoo2.toml examples/licoo2_sample.csv examples/structures/LiCoO2.cif
+include examples/ab_plot.toml examples/ab_reference.csv
+include examples/licoo2_full.toml examples/run.toml examples/cache_phases.toml
+include examples/reference_demo/CaO.cif examples/reference_demo/MgO.cif
+include scripts/check_pymatgen.py
+recursive-include tests *.py
+global-exclude *.py[cod] *.sqlite3* *.model *.hdf5 *.pt
