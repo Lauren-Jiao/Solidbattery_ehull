@@ -1,5 +1,5 @@
 include LICENSE README.md environment.yml
-include docs/licoo2-heatmap.png
+include docs/licoo2-heatmap.png docs/licoo2-heatmap-0-300-preview.png
 include examples/licoo2.toml examples/licoo2_sample.csv examples/structures/LiCoO2.cif
 include examples/ab_plot.toml examples/ab_reference.csv
 include examples/licoo2_full.toml examples/run.toml examples/cache_phases.toml

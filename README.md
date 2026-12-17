@@ -88,7 +88,7 @@ solidbattery-ehull plot examples/licoo2_sample.csv \
 
 Columns show A elements and rows show B elements. The **0–300 meV/atom** color scale highlights differences near the hull. Values above 300 share the darkest red and retain their numeric labels. Zero is a valid result. Gray `N/A` cells indicate missing scores.
 
-<img src="docs/licoo2-heatmap.png" width="520" alt="LiCoO₂ substitution heatmap with five A columns and twenty B rows. Green to red spans 0 to 300 meV per atom.">
+<a href="docs/licoo2-heatmap.png"><img src="docs/licoo2-heatmap-0-300-preview.png" width="520" alt="LiCoO₂ substitution heatmap with five A columns and twenty B rows. Green to red spans 0 to 300 meV per atom."></a>
 
 Open `runs/figures/ehull_01.png` (300 dpi), `ehull_01.svg` (editable) or `ehull_01_preview.png`. To scale the colors across the entire energy range, use `--config examples/licoo2.toml` in the plot command.
 
