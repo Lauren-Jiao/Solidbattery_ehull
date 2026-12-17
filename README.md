@@ -69,16 +69,28 @@ Each pair starts from the expanded parent. Partial substitution currently select
 
 ## 3. Plot the included LiCoO₂ results
 
-The [sample CSV](examples/licoo2_sample.csv) contains calculated values from the full-replacement screen. Reproduce the heatmap without running MACE.
+The [sample CSV](examples/licoo2_sample.csv) contains the full-replacement results. Reproduce the figure below without running MACE. Use a separate plotting file to keep the original scan settings intact.
 
 ```bash
+mkdir -p runs
+cp examples/licoo2.toml runs/figures.toml
+cat >> runs/figures.toml <<'TOML'
+
+[plot]
+vmin = 0
+vmax = 300
+ticks = [0, 50, 100, 150, 200, 250, 300]
+TOML
+
 solidbattery-ehull plot examples/licoo2_sample.csv \
-  --config examples/licoo2.toml --out runs/figures
+  --config runs/figures.toml --out runs/figures
 ```
 
-Open `runs/figures/ehull_01.png` (300 dpi), `ehull_01.svg` (editable) or `ehull_01_preview.png`. Columns are A elements and rows are B elements. Lower values are greener. A zero is a valid result. Gray `N/A` cells have no valid score.
+Columns show A elements and rows show B elements. The **0–300 meV/atom** color scale highlights differences near the hull. Values above 300 share the darkest red and retain their numeric labels. Zero is a valid result. Gray `N/A` cells indicate missing scores.
 
-<img src="docs/licoo2-heatmap.png" width="410" alt="LiCoO2 full replacement scan with five A columns and twenty B rows, in meV per atom">
+<img src="docs/licoo2-heatmap.png" width="520" alt="LiCoO₂ substitution heatmap with five A columns and twenty B rows. Green to red spans 0 to 300 meV per atom.">
+
+Open `runs/figures/ehull_01.png` (300 dpi), `ehull_01.svg` (editable) or `ehull_01_preview.png`. To scale the colors across the entire energy range, use `--config examples/licoo2.toml` in the plot command.
 
 ## 4. Calculate a new screen
 
